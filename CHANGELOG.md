@@ -1,6 +1,30 @@
 [trackconversion]: https://developers.kameleoon.com/feature-management-and-experimentation/web-sdks/java-sdk#trackconversion
 
 # Changelog
+## 4.28.0 - 2026-12-16
+
+### Features
+
+- Reduced the maximum size of a tracking request from 2.5 MB to 2 MB. Visitors whose data does not fit into a request are sent with the next one.
+- Reduced the default configuration refresh interval (`refreshInterval` / `refresh_interval_minute`) from 60 to 5 minutes.
+- Switched to version 4 of the SDK configuration, where the targeting conditions of a segment form a tree of nested `AND` / `OR` groups.
+- The Cookie targeting condition now supports the "without taking the name into account" operator.
+- Added a new [`getRemoteVisitorData`][getRemoteVisitorData] overload with the `fetchPolicy` parameter. It allows skipping the request to the Data API when remote visitor data was already fetched for the visitor:
+  - `FetchPolicy.always()`: fetches on every call, as the other overloads do.
+  - `FetchPolicy.perSession()`: fetches once per visitor session.
+  - `FetchPolicy.maxAge(Duration)`: fetches only if the previous fetch is older than the given duration.
+
+  A skipped call returns an empty list. The filter is not taken into account: a call is skipped even if the visitor's previous fetch used another filter.
+
+### Bug fixes
+
+- Fixed an issue where an excluded targeting condition was met when its type was unknown to the SDK or its parameters were invalid (for example, an operator unknown to the SDK). Such a condition is now never met.
+- Fixed an issue where an excluded targeting condition was met when the SDK could not evaluate it. This applies to a condition with an invalid value (for example, an invalid regular expression), and to a condition that refers to a segment or a feature flag that cannot itself be evaluated. Such a condition is now not met when the value or the reference is needed for the visitor.
+- Fixed an issue where the App version targeting condition was never met.
+- Fixed an issue where adding the mapping identifier custom data again reset the state of the visitor already linked to the user ID. Such a visitor is now kept.
+
+[getRemoteVisitorData]: https://docs.kameleoon.com/developer-docs/sdks/web-sdks/java-sdk#getremotevisitordata
+
 ## 4.27.0 - 2026-11-23
 ### Features
 * Added the "greater than or equal to" (`>=`) and "less than or equal to" (`<=`) operators to the following targeting conditions:
