@@ -1,6 +1,12 @@
 [trackconversion]: https://developers.kameleoon.com/feature-management-and-experimentation/web-sdks/java-sdk#trackconversion
 
 # Changelog
+## 4.28.1 - 2026-12-28
+
+### Bug fixes
+
+- Fixed an issue where adding [`ApplicationVersion`](https://docs.kameleoon.com/developer-docs/sdks/web-sdks/java-sdk#applicationversion) data to a visitor stopped the tracking of all visitors until the client was recreated.
+
 
 ## 4.28.0 - 2026-12-16
 
